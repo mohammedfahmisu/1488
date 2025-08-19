@@ -1,0 +1,93 @@
+
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقارير</title>
+<link rel="stylesheet" href="style.css">
+</head><body data-page="reports">
+
+<div class="topnav">
+  <div class="inner">
+    <a class="brand" href="home.html">حسابات برو</a>
+    <ul class="menu">
+      <li><a href="#">العملاء ▾</a>
+        <div class="submenu">
+          <a href="customers.html">إدارة العملاء</a>
+          <a href="reports.html#customers">كشف حساب العملاء</a>
+        </div>
+      </li>
+      <li><a href="#">الموردين ▾</a>
+        <div class="submenu">
+          <a href="suppliers.html">إدارة الموردين</a>
+          <a href="reports.html#suppliers">كشف حساب الموردين</a>
+        </div>
+      </li>
+      <li><a href="#">المخازن ▾</a>
+        <div class="submenu">
+          <a href="products.html">الأصناف والمخزون</a>
+          <a href="invoices.html">فواتير</a>
+        </div>
+      </li>
+      <li><a href="#">الفواتير ▾</a>
+        <div class="submenu">
+          <a href="sales.html">فاتورة بيع</a>
+          <a href="purchases.html">فاتورة شراء</a>
+          <a href="invoices.html">قائمة الفواتير</a>
+        </div>
+      </li>
+      <li><a href="payments.html">الدفعات</a></li>
+      <li><a href="reports.html">التقارير</a></li>
+      <li><a href="settings.html">الإعدادات</a></li>
+    </ul>
+    <label class="switch small no-print">
+      <input type="checkbox" id="themeToggle" onchange="const st=loadSettings(); st.theme=this.checked?'dark':'light'; saveSettings(st);" />
+      <span>🌙</span>
+    </label>
+    <button onclick="logout()" class="btn-danger" style="width:auto">خروج</button>
+  </div>
+</div>
+<script>document.addEventListener('DOMContentLoaded',()=>{ const st=loadSettings(); const t=document.getElementById('themeToggle'); if(t) t.checked=(st.theme==='dark'); })</script>
+
+<div class="container">
+  <div class="card">
+    <h2>ملخص</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="small">إجمالي المبيعات</div><div id="k_sales" class="num">0</div></div>
+      <div class="kpi"><div class="small">إجمالي المشتريات</div><div id="k_purchases" class="num">0</div></div>
+      <div class="kpi"><div class="small">دفعات واردة</div><div id="k_in" class="num">0</div></div>
+      <div class="kpi"><div class="small">دفعات صادرة</div><div id="k_out" class="num">0</div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <b>الربح التقريبي</b>
+      <div id="profit" class="num" style="margin-top:6px">0</div>
+    </div>
+  </div>
+
+  <div class="card" id="customers">
+    <h3>أرصدة العملاء</h3>
+    <table class="table">
+      <thead><tr><th>#</th><th>الاسم</th><th>الرصيد</th></tr></thead>
+      <tbody id="rep_customers"></tbody>
+    </table>
+  </div>
+
+  <div class="card" id="suppliers">
+    <h3>أرصدة الموردين</h3>
+    <table class="table">
+      <thead><tr><th>#</th><th>الاسم</th><th>الرصيد</th></tr></thead>
+      <tbody id="rep_suppliers"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>تصدير</h3>
+    <div class="btn-row">
+      <button onclick="exportCSV()" class="btn-secondary" style="width:auto">تصدير CSV للتقارير</button>
+      <button onclick="download('backup.json', JSON.stringify(loadStore(), null, 2), 'application/json')" class="btn-secondary" style="width:auto">تنزيل نسخة احتياطية</button>
+      <button onclick="resetAll()" class="btn-danger" style="width:auto">تفريغ الكل</button>
+    </div>
+    <div class="small">يتم الحفظ محليًا على الجهاز (localStorage).</div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body></html>

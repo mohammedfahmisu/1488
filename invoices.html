@@ -1,0 +1,68 @@
+
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة الفواتير</title>
+<link rel="stylesheet" href="style.css">
+</head><body data-page="invoices">
+
+<div class="topnav">
+  <div class="inner">
+    <a class="brand" href="home.html">حسابات برو</a>
+    <ul class="menu">
+      <li><a href="#">العملاء ▾</a>
+        <div class="submenu">
+          <a href="customers.html">إدارة العملاء</a>
+          <a href="reports.html#customers">كشف حساب العملاء</a>
+        </div>
+      </li>
+      <li><a href="#">الموردين ▾</a>
+        <div class="submenu">
+          <a href="suppliers.html">إدارة الموردين</a>
+          <a href="reports.html#suppliers">كشف حساب الموردين</a>
+        </div>
+      </li>
+      <li><a href="#">المخازن ▾</a>
+        <div class="submenu">
+          <a href="products.html">الأصناف والمخزون</a>
+          <a href="invoices.html">فواتير</a>
+        </div>
+      </li>
+      <li><a href="#">الفواتير ▾</a>
+        <div class="submenu">
+          <a href="sales.html">فاتورة بيع</a>
+          <a href="purchases.html">فاتورة شراء</a>
+          <a href="invoices.html">قائمة الفواتير</a>
+        </div>
+      </li>
+      <li><a href="payments.html">الدفعات</a></li>
+      <li><a href="reports.html">التقارير</a></li>
+      <li><a href="settings.html">الإعدادات</a></li>
+    </ul>
+    <label class="switch small no-print">
+      <input type="checkbox" id="themeToggle" onchange="const st=loadSettings(); st.theme=this.checked?'dark':'light'; saveSettings(st);" />
+      <span>🌙</span>
+    </label>
+    <button onclick="logout()" class="btn-danger" style="width:auto">خروج</button>
+  </div>
+</div>
+<script>document.addEventListener('DOMContentLoaded',()=>{ const st=loadSettings(); const t=document.getElementById('themeToggle'); if(t) t.checked=(st.theme==='dark'); })</script>
+
+<div class="container">
+  <div class="card">
+    <h2>قائمة الفواتير</h2>
+    <div class="row">
+      <div class="col-3"><label>النوع</label><select id="inv_type" onchange="renderInvoicesList()"><option value="sales">مبيعات</option><option value="purchases">مشتريات</option></select></div>
+      <div class="col-3"><label>من</label><input id="from" type="date" onchange="renderInvoicesList()"></div>
+      <div class="col-3"><label>إلى</label><input id="to" type="date" onchange="renderInvoicesList()"></div>
+      <div class="col-3"><label>&nbsp;</label><button onclick="renderInvoicesList()">تطبيق</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <table class="table">
+      <thead><tr><th>#</th><th>التاريخ</th><th>الطرف</th><th>الإجمالي</th><th>المدفوع</th><th>إجراءات</th></tr></thead>
+      <tbody id="invBody"></tbody>
+    </table>
+  </div>
+</div>
+<script src="script.js"></script>
+</body></html>

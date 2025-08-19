@@ -1,0 +1,79 @@
+
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاتورة بيع</title>
+<link rel="stylesheet" href="style.css">
+</head><body data-page="sales">
+
+<div class="topnav">
+  <div class="inner">
+    <a class="brand" href="home.html">حسابات برو</a>
+    <ul class="menu">
+      <li><a href="#">العملاء ▾</a>
+        <div class="submenu">
+          <a href="customers.html">إدارة العملاء</a>
+          <a href="reports.html#customers">كشف حساب العملاء</a>
+        </div>
+      </li>
+      <li><a href="#">الموردين ▾</a>
+        <div class="submenu">
+          <a href="suppliers.html">إدارة الموردين</a>
+          <a href="reports.html#suppliers">كشف حساب الموردين</a>
+        </div>
+      </li>
+      <li><a href="#">المخازن ▾</a>
+        <div class="submenu">
+          <a href="products.html">الأصناف والمخزون</a>
+          <a href="invoices.html">فواتير</a>
+        </div>
+      </li>
+      <li><a href="#">الفواتير ▾</a>
+        <div class="submenu">
+          <a href="sales.html">فاتورة بيع</a>
+          <a href="purchases.html">فاتورة شراء</a>
+          <a href="invoices.html">قائمة الفواتير</a>
+        </div>
+      </li>
+      <li><a href="payments.html">الدفعات</a></li>
+      <li><a href="reports.html">التقارير</a></li>
+      <li><a href="settings.html">الإعدادات</a></li>
+    </ul>
+    <label class="switch small no-print">
+      <input type="checkbox" id="themeToggle" onchange="const st=loadSettings(); st.theme=this.checked?'dark':'light'; saveSettings(st);" />
+      <span>🌙</span>
+    </label>
+    <button onclick="logout()" class="btn-danger" style="width:auto">خروج</button>
+  </div>
+</div>
+<script>document.addEventListener('DOMContentLoaded',()=>{ const st=loadSettings(); const t=document.getElementById('themeToggle'); if(t) t.checked=(st.theme==='dark'); })</script>
+
+<div class="container">
+  <div class="card">
+    <h2>فاتورة بيع</h2>
+    <div class="row">
+      <div class="col-4"><label>التاريخ</label><input id="date" type="date" value="2025-08-19"></div>
+      <div class="col-8"><label>العميل</label><select id="sale_customer"><option value="">اختر عميل</option></select></div>
+    </div>
+    <div class="items" id="items"></div>
+    <div class="btn-row" style="margin-top:8px">
+      <button type="button" onclick="addItemRow('items')" class="btn-secondary" style="width:auto">+ بند</button>
+    </div>
+    <div class="row">
+      <div class="col-3"><label>خصم %</label><input id="discount" type="number" step="0.01" value="0" oninput="computeTotals()"></div>
+      <div class="col-3"><label>ضريبة %</label><input id="vat" type="number" step="0.01" value="0" oninput="computeTotals()"></div>
+      <div class="col-3"><label>مدفوع الآن</label><input id="paid" type="number" step="0.01" value="0" oninput="computeTotals()"></div>
+      <div class="col-3"><label>ملاحظة</label><input id="note"></div>
+    </div>
+    <div class="total-box">
+      <div>الإجمالي الفرعي: <span id="subTotal">0</span></div>
+      <div>قيمة الخصم: <span id="discAmount">0</span></div>
+      <div>الضريبة: <span id="vatAmount">0</span></div>
+      <div>الإجمالي: <span id="total">0</span> | المتبقي: <span id="remain">0</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-success" onclick="submitInvoice('sales')">حفظ الفاتورة</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body></html>

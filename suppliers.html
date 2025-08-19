@@ -1,0 +1,78 @@
+
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الموردين</title>
+<link rel="stylesheet" href="style.css">
+</head><body data-page="suppliers">
+
+<div class="topnav">
+  <div class="inner">
+    <a class="brand" href="home.html">حسابات برو</a>
+    <ul class="menu">
+      <li><a href="#">العملاء ▾</a>
+        <div class="submenu">
+          <a href="customers.html">إدارة العملاء</a>
+          <a href="reports.html#customers">كشف حساب العملاء</a>
+        </div>
+      </li>
+      <li><a href="#">الموردين ▾</a>
+        <div class="submenu">
+          <a href="suppliers.html">إدارة الموردين</a>
+          <a href="reports.html#suppliers">كشف حساب الموردين</a>
+        </div>
+      </li>
+      <li><a href="#">المخازن ▾</a>
+        <div class="submenu">
+          <a href="products.html">الأصناف والمخزون</a>
+          <a href="invoices.html">فواتير</a>
+        </div>
+      </li>
+      <li><a href="#">الفواتير ▾</a>
+        <div class="submenu">
+          <a href="sales.html">فاتورة بيع</a>
+          <a href="purchases.html">فاتورة شراء</a>
+          <a href="invoices.html">قائمة الفواتير</a>
+        </div>
+      </li>
+      <li><a href="payments.html">الدفعات</a></li>
+      <li><a href="reports.html">التقارير</a></li>
+      <li><a href="settings.html">الإعدادات</a></li>
+    </ul>
+    <label class="switch small no-print">
+      <input type="checkbox" id="themeToggle" onchange="const st=loadSettings(); st.theme=this.checked?'dark':'light'; saveSettings(st);" />
+      <span>🌙</span>
+    </label>
+    <button onclick="logout()" class="btn-danger" style="width:auto">خروج</button>
+  </div>
+</div>
+<script>document.addEventListener('DOMContentLoaded',()=>{ const st=loadSettings(); const t=document.getElementById('themeToggle'); if(t) t.checked=(st.theme==='dark'); })</script>
+
+<div class="container">
+  <div class="card">
+    <h2>إدارة الموردين</h2>
+    <input id="searchSuppliers" placeholder="🔎 بحث بالاسم/الهاتف/العنوان" class="no-print">
+    <form id="supplierForm" onsubmit="addSupplier(event)">
+      <input type="hidden" id="s_id">
+      <div class="row">
+        <div class="col-6"><label>الاسم</label><input id="s_name" required></div>
+        <div class="col-6"><label>الهاتف</label><input id="s_phone"></div>
+        <div class="col-6"><label>العنوان</label><input id="s_address"></div>
+        <div class="col-6"><label>ملاحظة</label><input id="s_note"></div>
+      </div>
+      <div class="btn-row">
+        <button id="saveSupplierBtn" type="submit" class="btn-success">حفظ</button>
+        <button type="button" class="btn-secondary" onclick="saveSupplier(event)">تحديث</button>
+        <button type="button" class="btn-warning" onclick="clearForm('supplierForm')">جديد</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h3>قائمة الموردين</h3>
+    <table class="table">
+      <thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>العنوان</th><th>إجراءات</th></tr></thead>
+      <tbody id="suppliersBody"></tbody>
+    </table>
+  </div>
+</div>
+<script src="script.js"></script>
+</body></html>

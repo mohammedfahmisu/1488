@@ -1,0 +1,95 @@
+
+/* ====== Basic Reset ====== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: "Tahoma", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg,#f6f8fa);
+  color:var(--fg,#111827);
+  line-height:1.6;
+}
+:root{--card:#fff;--muted:#6b7280;--border:#d0d7de;--brand:#0d6efd;--accent:#1f2937;--accent2:#374151}
+.dark{--bg:#0b0f14;--fg:#e5e7eb;--card:#0f172a;--muted:#9ca3af;--border:#334155;--brand:#3b82f6;--accent:#111827;--accent2:#1f2937}
+.container{max-width:1000px;margin:0 auto;padding:16px}
+.card{
+  background:var(--card);border-radius:16px;padding:16px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.06);
+  margin:12px 0;border:1px solid var(--border);
+}
+h1,h2,h3{margin:8px 0 12px 0}
+label{display:block;margin-top:8px;font-weight:600}
+input,select,textarea,button{
+  width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;margin-top:6px;
+  font-size:16px;background:transparent;color:inherit
+}
+input[type="number"]{appearance:textfield}
+button{
+  background:var(--brand);color:#fff;border:none;cursor:pointer;
+  transition:transform .05s ease, opacity .2s ease;
+}
+button:hover{opacity:.95}
+button:active{transform:scale(.99)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn-secondary{background:#6c757d}
+.btn-danger{background:#dc3545}
+.btn-success{background:#198754}
+.btn-warning{background:#ffc107;color:#000}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#e9ecef;margin-left:6px;color:#111827}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.col-12{grid-column:span 12}
+.col-6{grid-column:span 6}
+.col-4{grid-column:span 4}
+.col-3{grid-column:span 3}
+@media (max-width:720px){
+  .col-6,.col-4,.col-3{grid-column:span 12}
+}
+
+/* ====== Tables ====== */
+.table{
+  width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;
+}
+.table th,.table td{padding:10px;border-bottom:1px solid var(--border);text-align:right}
+.table thead th{background:#0b1220; color:#fff}
+.dark .table thead th{background:#111827}
+.table tr:hover{background:rgba(0,0,0,.03)}
+.dark .table tr:hover{background:rgba(255,255,255,.04)}
+.table .actions{white-space:nowrap}
+
+/* ====== Top Nav (Dropdowns) ====== */
+.topnav{
+  background:#0b1220;color:#fff;padding:10px 0;position:sticky;top:0;z-index:50
+}
+.dark .topnav{background:#0b0f14}
+.topnav .inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 16px}
+.topnav a.brand{color:#fff;text-decoration:none;font-weight:800}
+.menu{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+.menu>li{position:relative}
+.menu>li>a{display:block;text-decoration:none;color:#fff;padding:8px 12px;border-radius:10px;background:var(--accent)}
+.menu>li:hover>a{background:var(--accent2)}
+.submenu{display:none;position:absolute;right:0;top:44px;background:var(--card);color:#111827;min-width:240px;
+  border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);overflow:hidden;border:1px solid var(--border)}
+.submenu a{display:block;padding:10px 12px;color:inherit;text-decoration:none}
+.submenu a:hover{background:rgba(0,0,0,.05)}
+.menu>li:hover .submenu{display:block}
+
+.switch{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.switch input{width:auto}
+
+/* ====== Item rows ====== */
+.items{border:1px dashed var(--border);border-radius:12px;padding:12px;margin-top:8px}
+.item-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.item-row input, .item-row select{margin-top:0}
+.item-row button{width:auto}
+.total-box{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:800}
+.small{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border-radius:16px;padding:12px;text-align:center;box-shadow:0 10px 20px rgba(0,0,0,.06);border:1px solid var(--border)}
+.kpi .num{font-size:20px;font-weight:900}
+
+/* ====== Print ====== */
+.print-area{max-width:800px;margin:0 auto;background:#fff;color:#000;padding:16px}
+@media print{
+  .topnav, .btn-row, .no-print{display:none !important}
+  body{background:#fff}
+  .card{box-shadow:none;border:none}
+}
